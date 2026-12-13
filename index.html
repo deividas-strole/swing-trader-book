@@ -311,11 +311,11 @@
     <h2>Free trading templates</h2>
     <p class="intro">Companion worksheets based on the book’s appendices. Open the CSV files in Excel, Google Sheets or another spreadsheet application.</p>
     <div class="resource-grid">
-      <article class="resource-card"><h3>Trading journal</h3><p>Record planned risk, entries, exits, costs, results in R and process adherence. Includes blank columns for your own entries.</p><a class="btn" id="journal-download" download="swing-trading-journal.csv">Download journal (CSV)</a></article>
-      <article class="resource-card"><h3>Trading plan</h3><p>Define your setup, market filter, risk limits, exit rules and review routine before trading.</p><a class="btn" id="plan-download" download="swing-trading-plan.csv">Download plan (CSV)</a></article>
-      <article class="resource-card"><h3>Pre-trade checklist</h3><p>Check the market, setup, liquidity, upcoming events, position size and exit plan.</p><a class="btn" id="check-download" download="swing-trading-checklist.csv">Download checklist (CSV)</a></article>
+      <article class="resource-card"><h3>Trading journal</h3><p>Record planned risk, entries, exits, costs, results in R and process adherence. Includes blank columns for your own entries.</p><a class="btn" id="journal-download" href="swing-trading-journal.csv" download="swing-trading-journal.csv">Download journal (CSV)</a></article>
+      <article class="resource-card"><h3>Trading plan</h3><p>Define your setup, market filter, risk limits, exit rules and review routine before trading.</p><a class="btn" id="plan-download" href="swing-trading-plan.csv" download="swing-trading-plan.csv">Download plan (CSV)</a></article>
+      <article class="resource-card"><h3>Pre-trade checklist</h3><p>Check the market, setup, liquidity, upcoming events, position size and exit plan.</p><a class="btn" id="check-download" href="swing-trading-checklist.csv" download="swing-trading-checklist.csv">Download checklist (CSV)</a></article>
     </div>
-    <noscript><p>Enable JavaScript to download the companion worksheets.</p></noscript>
+    <p class="tool-note">If your mobile browser opens a CSV instead of downloading it, use its menu to save the file or open the link in your preferred browser.</p>
   </div>
 </section>
 
@@ -419,13 +419,7 @@
     });
   }
   $("pattern-select").addEventListener("change",drawPattern);drawPattern();
-  function csv(id, rows) {
-    var data=rows.map(function(row){return row.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
-    $(id).href="data:text/csv;charset=utf-8,"+encodeURIComponent("\uFEFF"+data);
-  }
-  csv("journal-download", [["Date","Ticker","Direction","Setup","Market condition","Entry price","Initial stop","Target","Shares","Planned risk ($)","Exit date","Exit price","Costs ($)","Net result ($)","Result (R)","Followed plan?","Emotions","What went well","What to improve","Process grade","Chart reference"]]);
-  csv("plan-download", [["Section","Your rule"],...["Goals and expectations","Account purpose and capital at risk","Instruments and universe filters","Market condition filter","Setup 1 conditions","Setup 1 trigger stop target","Setup 2 conditions","Setup 2 trigger stop target","Order types","Risk per trade","Maximum open risk","Maximum positions","Correlation limits","Partial profit rules","Trailing stop method","Time stop","Earnings and event rules","Daily loss limit","Weekly and monthly loss limits","Drawdown rule","Daily and weekly routine","Journal and review schedule","Conditions for changing the plan"].map(function(x){return [x,""];})]);
-  csv("check-download", [["Check","Complete?","Notes"],...["Market conditions reviewed","Setup matches written plan","Liquidity and spread checked","Earnings and scheduled events checked","Entry and stop defined","Target and reward-to-risk reviewed","Position size fits planned risk and available cash","Portfolio and correlation limits checked","Exit orders and gap risk reviewed","Trade recorded in journal"].map(function(x){return [x,"",""];})]);
+
 })();
 </script>
 </body>
