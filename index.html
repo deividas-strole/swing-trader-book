@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Part-Time Swing Trader (2027 Edition): a free guide by Deividas Strole</title>
-<meta name="description" content="A free 87-page guide to swing trading stocks and ETFs for people with a day job: chart setups, position sizing, risk management, taxes, psychology, and a 90-day roadmap. Includes the 2026 changes to the pattern day trader rule.">
+<meta name="description" content="A free 87-page guide to swing trading stocks and ETFs for people with a day job: chart setups, position sizing, risk management, taxes, psychology, and a 90-day roadmap. Includes the phased transition to new intraday margin rules, calculators, and downloadable learning templates.">
 <link rel="canonical" href="https://swingtrader.deividasstrole.com/">
 <meta property="og:type" content="book">
 <meta property="og:title" content="The Part-Time Swing Trader (2027 Edition)">
-<meta property="og:description" content="A free, practical guide to swing trading for busy people. 87 pages, no signup.">
+<meta property="og:description" content="A free educational guide to swing trading for busy people, with risk calculators and downloadable templates. No signup.">
 <meta property="og:url" content="https://swingtrader.deividasstrole.com/">
 <meta property="og:image" content="https://swingtrader.deividasstrole.com/cover.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Part-Time Swing Trader (2027 Edition)">
+<meta name="twitter:description" content="Free educational guide, risk calculators and trading templates. No signup.">
+<meta name="twitter:image" content="https://swingtrader.deividasstrole.com/cover.png">
+<meta property="og:image:alt" content="Book cover of The Part-Time Swing Trader by Deividas Strole">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Cpath d='M20 14v36M44 10v38' stroke='%231b998b' stroke-width='3'/%3E%3Crect x='14' y='24' width='12' height='16' fill='%231b998b'/%3E%3Crect x='38' y='18' width='12' height='20' fill='%23e9a820'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -121,6 +125,20 @@
   .result .msg { color: #ffd98a; margin: 0; }
   .note { grid-column: 1 / -1; font-size: 0.88rem; color: var(--muted); margin: 0; }
 
+  .site-nav { background: var(--navy-2); }
+  .site-nav .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; padding-block:.8rem; }
+  .site-nav a { color:#fff; font-family:var(--sans); font-size:.92rem; text-decoration:none; }
+  .site-nav a:hover { text-decoration:underline; }
+  .resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 270px),1fr)); gap:1.2rem; }
+  .resource-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1.3rem; min-width:0; }
+  .resource-card h3 { color:var(--navy); font-size:1.25rem; margin-bottom:.7rem; }
+  .resource-card p { margin:.5rem 0 1rem; font-size:1rem; }
+  .resource-card .field { margin-bottom:.65rem; font-family:var(--sans); }
+  .resource-card output { display:block; background:var(--navy); color:#fff; padding:.8rem; border-radius:6px; font-family:var(--sans); font-weight:600; overflow-wrap:anywhere; }
+  .resource-card .btn { font-size:.94rem; padding:.6rem .9rem; }
+  .tool-note { font-size:.95rem; color:var(--muted); }
+  .resource-links li { margin:.45rem 0; }
+  .section-alt { background:#fff; border-block:1px solid var(--line); }
   /* author */
   .author-grid { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
   .author-grid img { width: 100%; height: auto; border-radius: 6px; display: block; }
@@ -148,7 +166,7 @@
     <div>
       <h1>The Part-Time Swing Trader <span class="edition">2027 Edition</span></h1>
       <p class="sub">A practical guide for busy people</p>
-      <p class="lede">Find, manage, and review multi-day trades in stocks and ETFs around a day job. Free, 87 pages, no signup. It covers the 2026 end of the $25,000 day-trading minimum, and it puts risk first.</p>
+      <p class="lede">Find, manage, and review multi-day trades in stocks and ETFs around a day job. Free, 87 pages, no signup. It explains the phased transition from the former $25,000 day-trading minimum and puts risk first.</p>
       <a class="btn" href="The_Part-Time_Swing_Trader_2027_Edition.pdf" download>Download the free PDF</a>
       <a class="btn ghost" href="#inside">See what’s inside</a>
       <p class="fine">PDF, about 1.5 MB. Readable on phone or computer.</p>
@@ -159,6 +177,7 @@
   </div>
 </header>
 
+<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a></div></nav>
 <main>
 <section id="inside">
   <div class="wrap">
@@ -207,7 +226,7 @@
         </ul>
       </div>
     </div>
-    <p class="extras">Appendices: glossary, daily and pre-trade checklists, key formulas, a trading plan template, a trade journal template, and an FAQ.</p>
+    <p class="extras">Appendices: glossary, daily and pre-trade checklists, key formulas, a trading plan template, a trade journal template, learning resources, and an FAQ.</p>
   </div>
 </section>
 
@@ -215,17 +234,74 @@
   <div class="wrap tool-grid">
     <div>
       <h2>Size a trade before you take it</h2>
-      <p class="intro" style="margin-bottom:0">This is the core rule from Chapter 11. Decide how much you’re willing to lose on the trade, then let the distance to your stop set the number of shares, not the other way around.</p>
-      <p class="formula">Shares = (account × risk %) ÷ (entry − stop)</p>
+      <p class="intro" style="margin-bottom:0">This is the core rule from Chapter 11. Set a planned risk budget and a stop based on the trade idea. Size the position using both the stop distance and the cash available, without assuming leverage.</p>
+      <p class="formula">Shares = floor(min(risk budget ÷ (entry − stop), available cash ÷ entry))</p>
     </div>
     <form class="calc" id="calc" onsubmit="return false" novalidate>
       <div class="field"><label for="acct">Account size ($)</label><input id="acct" type="number" inputmode="decimal" min="0" step="any" value="20000"></div>
-      <div class="field"><label for="risk">Risk per trade (%)</label><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+      <div class="field"><label for="cash">Available cash for this trade ($)</label><input id="cash" type="number" inputmode="decimal" min="0" step="any" value="20000"></div>
+      <div class="field"><label for="risk">Risk per trade (%)</label><input id="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></div>
       <div class="field"><label for="entry">Entry price ($)</label><input id="entry" type="number" inputmode="decimal" min="0" step="any" value="50"></div>
       <div class="field"><label for="stop">Stop price ($)</label><input id="stop" type="number" inputmode="decimal" min="0" step="any" value="47.5"></div>
       <div class="result" aria-live="polite" id="out"></div>
-      <p class="note">For long trades only. A teaching tool, not advice. It ignores gaps, slippage, and fees, so real losses can exceed the planned risk.</p>
+      <p class="note">For whole-share long trades without leverage. Enter available settled cash after reserving funds for other orders and costs. Stops do not guarantee an execution price; gaps, fees and slippage can cause larger losses.</p>
     </form>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Trading calculators</h2>
+    <p class="intro">Explore the mathematics of planned trades and trading results with hypothetical inputs. None of these tools predicts performance.</p>
+    <div class="resource-grid">
+      <article class="resource-card">
+        <h3>Reward-to-risk</h3><p>Compare a planned target with the distance to a stop for a long trade.</p>
+        <div class="field"><label for="rr-entry">Entry ($)</label><input id="rr-entry" type="number" step="any" min="0" value="50"></div>
+        <div class="field"><label for="rr-stop">Stop ($)</label><input id="rr-stop" type="number" step="any" min="0" value="47.5"></div>
+        <div class="field"><label for="rr-target">Target ($)</label><input id="rr-target" type="number" step="any" min="0" value="55"></div>
+        <output id="rr-out" aria-live="polite"></output>
+        <p class="tool-note">Planned values only; ignores costs and gaps.</p>
+      </article>
+      <article class="resource-card">
+        <h3>Trading expectancy</h3><p>Estimate the average result in R (initial planned risk) using realized average wins and losses.</p>
+        <div class="field"><label for="ex-win">Win rate (%)</label><input id="ex-win" type="number" step="any" min="0" max="100" value="45"></div>
+        <div class="field"><label for="ex-gain">Average win (R)</label><input id="ex-gain" type="number" step="any" min="0" value="2"></div>
+        <div class="field"><label for="ex-loss">Average loss magnitude (R)</label><input id="ex-loss" type="number" step="any" min="0" value="1"></div>
+        <output id="ex-out" aria-live="polite"></output>
+        <p class="tool-note">Assumes only wins and losses; use after-cost results. Past results do not establish future expectancy.</p>
+      </article>
+      <article class="resource-card">
+        <h3>Drawdown recovery</h3><p>See the percentage gain needed to recover from a loss of account equity.</p>
+        <div class="field"><label for="dd-loss">Drawdown (%)</label><input id="dd-loss" type="number" step="any" min="0" max="100" value="20"></div>
+        <output id="dd-out" aria-live="polite"></output>
+        <p class="tool-note">A mathematical illustration, not a recovery forecast. A total loss cannot be recovered by returns alone.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="templates" class="section-alt">
+  <div class="wrap">
+    <h2>Free trading templates</h2>
+    <p class="intro">Companion worksheets based on the book’s appendices. Open the CSV files in Excel, Google Sheets or another spreadsheet application.</p>
+    <div class="resource-grid">
+      <article class="resource-card"><h3>Trading journal</h3><p>Record planned risk, entries, exits, costs, results in R and process adherence. Includes blank columns for your own entries.</p><a class="btn" id="journal-download" download="swing-trading-journal.csv">Download journal (CSV)</a></article>
+      <article class="resource-card"><h3>Trading plan</h3><p>Define your setup, market filter, risk limits, exit rules and review routine before trading.</p><a class="btn" id="plan-download" download="swing-trading-plan.csv">Download plan (CSV)</a></article>
+      <article class="resource-card"><h3>Pre-trade checklist</h3><p>Check the market, setup, liquidity, upcoming events, position size and exit plan.</p><a class="btn" id="check-download" download="swing-trading-checklist.csv">Download checklist (CSV)</a></article>
+    </div>
+    <noscript><p>Enable JavaScript to download the companion worksheets.</p></noscript>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <h2>Research, sources &amp; publication updates</h2>
+    <p class="intro">Use primary sources for changing regulations, tax rules and market data. This website is educational, not a source of trading signals.</p>
+    <div class="resource-grid">
+      <article class="resource-card"><h3>Day-trading rule transition</h3><p>FINRA’s new intraday margin standards took effect June 4, 2026. Firms needing additional time may transition through October 20, 2027; the former pattern day trader restrictions may still apply at some brokers during this period. Confirm your broker’s rules and buying power before trading.</p><p><a href="https://syndication.finra.org/content/understanding-new-intraday-margin-requirements">FINRA investor guidance</a> · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/pattern-day-trader">SEC Investor.gov</a></p></article>
+      <article class="resource-card"><h3>Primary sources</h3><ul class="resource-links"><li><a href="https://www.sec.gov/search-filings">SEC filings and company disclosures</a></li><li><a href="https://www.irs.gov/publications/p550">IRS Publication 550: Investment income and expenses</a></li><li><a href="https://fred.stlouisfed.org/series/SP500">FRED: S&amp;P 500 historical series</a></li><li><a href="https://www.sipc.org/">SIPC: Brokerage customer protection</a></li></ul></article>
+      <article class="resource-card"><h3>Publication notes</h3><p><strong>December 12, 2026:</strong> Website updated with a cash-constrained position-sizing calculator, additional risk calculators, downloadable worksheets, and clarification of the margin-rule transition.</p><p>The PDF currently linked is the original 87-page 2027 edition. See the rule clarification on this page when reading Chapter 2.</p></article>
+    </div>
   </div>
 </section>
 
@@ -245,7 +321,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Important.</strong> This guide is for education only. It is not investment, tax, or legal advice, and it is not a recommendation to buy or sell any security. Trading involves substantial risk of loss, including the loss of your entire investment, and most active traders lose money. Examples are hypothetical and charts use simulated data. Rules and tax laws change, so confirm current details with your broker and a qualified professional.</p>
+    <p><strong>Important.</strong> This guide is for education only. It is not investment, tax, or legal advice, and it is not a recommendation to buy or sell any security. Trading involves substantial risk of loss, including the loss of your entire investment, and most active traders lose money. Book examples are hypothetical and its illustrative charts use simulated data; linked historical market data is provided separately for study. Rules and tax laws change, so confirm current details with your broker and a qualified professional.</p>
     <p>© 2026 Deividas Strole. <a href="https://deividasstrole.com/">deividasstrole.com</a></p>
   </div>
 </footer>
@@ -256,28 +332,52 @@
   var out = $("out");
   var money = function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function update() {
-    var acct = parseFloat($("acct").value), risk = parseFloat($("risk").value),
+    var acct = parseFloat($("acct").value), cash = parseFloat($("cash").value), risk = parseFloat($("risk").value),
         entry = parseFloat($("entry").value), stop = parseFloat($("stop").value);
-    if (![acct, risk, entry, stop].every(isFinite) || acct <= 0 || risk <= 0 || entry <= 0 || stop <= 0) {
-      out.innerHTML = '<p class="msg">Enter all four numbers to see your position size.</p>'; return;
+    if (![acct, cash, risk, entry, stop].every(isFinite) || acct <= 0 || cash < 0 || cash > acct || risk <= 0 || risk > 100 || entry <= 0 || stop <= 0) {
+      out.innerHTML = '<p class="msg">Enter positive account, risk and price values. Risk cannot exceed 100%; available cash must be between zero and account equity.</p>'; return;
     }
     if (stop >= entry) {
       out.innerHTML = '<p class="msg">For a long trade, the stop must be below the entry price.</p>'; return;
     }
-    var dollarRisk = acct * risk / 100, perShare = entry - stop, shares = Math.floor(dollarRisk / perShare);
+    var dollarRisk = acct * risk / 100, perShare = entry - stop, shares = Math.floor(Math.min(dollarRisk / perShare, cash / entry));
     if (shares < 1) {
-      out.innerHTML = '<p class="msg">The stop is too far away for this risk amount: even one share would risk ' + money(perShare) + ', above your ' + money(dollarRisk) + ' limit. Use a smaller stop distance, a higher risk amount, or fractional shares.</p>'; return;
+      out.innerHTML = '<p class="msg">No whole share fits both your planned risk budget and available cash. Skip the trade rather than increasing risk or moving a valid stop merely to make it fit.</p>'; return;
     }
     var value = shares * entry, pct = value / acct * 100;
     out.innerHTML =
       '<div class="big">' + shares.toLocaleString("en-US") + '<small>shares</small></div>' +
-      '<dl><dt>Dollars at risk</dt><dd>' + money(shares * perShare) + ' (' + (shares * perShare / acct * 100).toFixed(2) + '% of account)</dd>' +
+      '<dl><dt>Planned loss at stop</dt><dd>' + money(shares * perShare) + ' (' + (shares * perShare / acct * 100).toFixed(2) + '% of account)</dd>' +
       '<dt>Risk per share</dt><dd>' + money(perShare) + '</dd>' +
       '<dt>Position value</dt><dd>' + money(value) + ' (' + pct.toFixed(1) + '% of account)</dd></dl>' +
-      (value > acct ? '<p class="msg" style="margin-top:.8rem">This position is larger than your account. It would need margin.</p>' : '');
+      (Math.floor(cash / entry) < Math.floor(dollarRisk / perShare) ? '<p class="msg" style="margin-top:.8rem">Position size is limited by available cash.</p>' : '');
   }
-  ["acct", "risk", "entry", "stop"].forEach(function (id) { $(id).addEventListener("input", update); });
+  ["acct", "cash", "risk", "entry", "stop"].forEach(function (id) { $(id).addEventListener("input", update); });
   update();
+  function number(id) { return $(id).value.trim() === "" ? NaN : Number($(id).value); }
+  function bind(ids, render) { ids.forEach(function(id) { $(id).addEventListener("input", render); }); render(); }
+  bind(["rr-entry","rr-stop","rr-target"], function() {
+    var e=number("rr-entry"), s=number("rr-stop"), t=number("rr-target");
+    $("rr-out").textContent = [e,s,t].every(Number.isFinite) && s>0 && e>s && t>e ?
+      ((t-e)/(e-s)).toFixed(2) + " : 1 planned reward-to-risk" : "Enter 0 < stop < entry < target.";
+  });
+  bind(["ex-win","ex-gain","ex-loss"], function() {
+    var w=number("ex-win"), g=number("ex-gain"), l=number("ex-loss");
+    $("ex-out").textContent = [w,g,l].every(Number.isFinite) && w>=0 && w<=100 && g>=0 && l>=0 ?
+      ((w/100)*g-(1-w/100)*l).toFixed(2)+" R per trade" : "Enter a win rate from 0 to 100 and nonnegative win and loss magnitudes.";
+  });
+  bind(["dd-loss"], function() {
+    var d=number("dd-loss");
+    $("dd-out").textContent = Number.isFinite(d) && d>=0 && d<100 ?
+      (100*d/(100-d)).toFixed(2)+"% gain needed" : d===100 ? "A 100% loss cannot be recovered through returns alone." : "Enter a drawdown from 0 to 100%.";
+  });
+  function csv(id, rows) {
+    var data=rows.map(function(row){return row.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
+    $(id).href="data:text/csv;charset=utf-8,"+encodeURIComponent("\uFEFF"+data);
+  }
+  csv("journal-download", [["Date","Ticker","Direction","Setup","Market condition","Entry price","Initial stop","Target","Shares","Planned risk ($)","Exit date","Exit price","Costs ($)","Net result ($)","Result (R)","Followed plan?","Emotions","What went well","What to improve","Process grade","Chart reference"]]);
+  csv("plan-download", [["Section","Your rule"],...["Goals and expectations","Account purpose and capital at risk","Instruments and universe filters","Market condition filter","Setup 1 conditions","Setup 1 trigger stop target","Setup 2 conditions","Setup 2 trigger stop target","Order types","Risk per trade","Maximum open risk","Maximum positions","Correlation limits","Partial profit rules","Trailing stop method","Time stop","Earnings and event rules","Daily loss limit","Weekly and monthly loss limits","Drawdown rule","Daily and weekly routine","Journal and review schedule","Conditions for changing the plan"].map(function(x){return [x,""];})]);
+  csv("check-download", [["Check","Complete?","Notes"],...["Market conditions reviewed","Setup matches written plan","Liquidity and spread checked","Earnings and scheduled events checked","Entry and stop defined","Target and reward-to-risk reviewed","Position size fits planned risk and available cash","Portfolio and correlation limits checked","Exit orders and gap risk reviewed","Trade recorded in journal"].map(function(x){return [x,"",""];})]);
 })();
 </script>
 </body>
