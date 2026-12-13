@@ -162,6 +162,11 @@
   }
   @media (max-width: 460px) { form.calc { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  .contact-panel { background:var(--navy); color:#fff; border-radius:8px; padding:clamp(1.4rem,4vw,2.8rem); }
+  .contact-panel h2 { color:var(--gold); }
+  .contact-panel p { max-width:44rem; margin:.8rem 0 1.2rem; }
+  .contact-panel .email-link { color:#fff; overflow-wrap:anywhere; }
+  .contact-panel .contact-note { color:#c8d3e3; font-family:var(--sans); font-size:.95rem; margin:1.2rem 0 0; }
 </style>
 </head>
 <body>
@@ -182,7 +187,7 @@
   </div>
 </header>
 
-<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a></div></nav>
+<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a><a href="#contact">Contact</a></div></nav>
 <main>
 <section id="inside">
   <div class="wrap">
@@ -340,6 +345,17 @@
       <p>He holds a bachelor’s degree in Computer Science from California State University, Northridge and a master’s degree in Software Engineering from National University. He builds AI-powered applications, writes technical articles, and has run an IT consulting business since 2000.</p>
       <p>He wrote this guide to give people a clear, honest starting point, with an engineer’s habit of defining rules precisely and measuring results.</p>
       <p><a href="https://deividasstrole.com/">deividasstrole.com</a>, his software development site.</p>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <h2>Get in touch</h2>
+      <p>Have questions about the book, suggestions for future editions, or corrections to report? Reader feedback is welcome.</p>
+      <p><strong>Email:</strong> <a class="email-link" href="mailto:strole@mail.com">strole@mail.com</a></p>
+      <a class="btn" href="mailto:strole@mail.com?subject=The%20Part-Time%20Swing%20Trader%20-%20Reader%20Feedback">Send an email</a>
+      <p class="contact-note">Please note that I do not provide personalized investment advice, trading signals, or portfolio management services.</p>
     </div>
   </div>
 </section>
