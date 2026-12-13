@@ -136,6 +136,11 @@
   .resource-card .field { margin-bottom:.65rem; font-family:var(--sans); }
   .resource-card output { display:block; background:var(--navy); color:#fff; padding:.8rem; border-radius:6px; font-family:var(--sans); font-weight:600; overflow-wrap:anywhere; }
   .resource-card .btn { font-size:.94rem; padding:.6rem .9rem; }
+  .pattern-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+  .pattern-grid select { width:100%; font:inherit; padding:.65rem; border:1px solid #b9c3d4; border-radius:6px; color:var(--ink); background:#fff; }
+  .pattern-grid svg { width:100%; max-height:235px; display:block; background:var(--navy); border-radius:8px; }
+  .pattern-grid select:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  @media(max-width:680px) { .pattern-grid { grid-template-columns:1fr; } }
   .tool-note { font-size:.95rem; color:var(--muted); }
   .resource-links li { margin:.45rem 0; }
   .section-alt { background:#fff; border-block:1px solid var(--line); }
@@ -177,7 +182,7 @@
   </div>
 </header>
 
-<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a></div></nav>
+<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a></div></nav>
 <main>
 <section id="inside">
   <div class="wrap">
@@ -280,6 +285,27 @@
   </div>
 </section>
 
+<section id="patterns">
+  <div class="wrap">
+    <h2>Candlestick reference</h2>
+    <p class="intro">Explore six common candle formations from Chapter 4. These schematic candles illustrate open, high, low and close relationships; they are not historical market data or stand-alone trade signals.</p>
+    <div class="resource-card pattern-grid">
+      <div>
+        <label for="pattern-select"><strong>Choose a candle or pattern</strong></label>
+        <select id="pattern-select"><option value="bull">Bullish candle</option><option value="bear">Bearish candle</option><option value="hammer">Hammer</option><option value="star">Shooting star</option><option value="doji">Doji</option><option value="engulf">Bullish engulfing</option></select>
+        <h3 id="pattern-title" style="margin-top:1rem">Bullish candle</h3>
+        <p id="pattern-description" aria-live="polite">The close is above the open. Interpret the candle in its broader trend and price structure.</p>
+        <p class="tool-note">Teal indicates a close above the open; red indicates a close below the open. Gold denotes a near-equal open and close.</p>
+      </div>
+      <svg id="pattern-svg" viewBox="0 0 340 220" role="img" aria-label="Schematic candlestick pattern">
+        <g stroke="#354766" stroke-width="1"><path d="M20 45H320 M20 85H320 M20 125H320 M20 165H320"/></g>
+        <g id="pattern-candles" stroke-width="3"><path d="M170 30V180" stroke="#1b998b"/><rect x="144" y="58" width="52" height="88" fill="#1b998b"/></g>
+        <text id="pattern-label" x="170" y="205" text-anchor="middle" fill="#c8d3e3" font-family="Arial,sans-serif" font-size="13">Illustrative pattern</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <section id="templates" class="section-alt">
   <div class="wrap">
     <h2>Free trading templates</h2>
@@ -300,7 +326,7 @@
     <div class="resource-grid">
       <article class="resource-card"><h3>Day-trading rule transition</h3><p>FINRA’s new intraday margin standards took effect June 4, 2026. Firms needing additional time may transition through October 20, 2027; the former pattern day trader restrictions may still apply at some brokers during this period. Confirm your broker’s rules and buying power before trading.</p><p><a href="https://syndication.finra.org/content/understanding-new-intraday-margin-requirements">FINRA investor guidance</a> · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/pattern-day-trader">SEC Investor.gov</a></p></article>
       <article class="resource-card"><h3>Primary sources</h3><ul class="resource-links"><li><a href="https://www.sec.gov/search-filings">SEC filings and company disclosures</a></li><li><a href="https://www.irs.gov/publications/p550">IRS Publication 550: Investment income and expenses</a></li><li><a href="https://fred.stlouisfed.org/series/SP500">FRED: S&amp;P 500 historical series</a></li><li><a href="https://www.sipc.org/">SIPC: Brokerage customer protection</a></li></ul></article>
-      <article class="resource-card"><h3>Publication notes</h3><p><strong>December 12, 2026:</strong> Website updated with a cash-constrained position-sizing calculator, additional risk calculators, downloadable worksheets, and clarification of the margin-rule transition.</p><p>The PDF currently linked is the original 87-page 2027 edition. See the rule clarification on this page when reading Chapter 2.</p></article>
+      <article class="resource-card"><h3>Publication notes</h3><p><strong>December 12, 2026:</strong> Website updated with a cash-constrained position-sizing calculator, additional risk calculators, an interactive candlestick reference, downloadable worksheets, and clarification of the margin-rule transition.</p><p>The PDF currently linked is the original 87-page 2027 edition. See the rule clarification on this page when reading Chapter 2.</p></article>
     </div>
   </div>
 </section>
@@ -371,6 +397,28 @@
     $("dd-out").textContent = Number.isFinite(d) && d>=0 && d<100 ?
       (100*d/(100-d)).toFixed(2)+"% gain needed" : d===100 ? "A 100% loss cannot be recovered through returns alone." : "Enter a drawdown from 0 to 100%.";
   });
+  var patterns = {
+    bull: ["Bullish candle","The close is above the open. Interpret the candle in its broader trend and price structure.",[[170,30,180,146,58]]],
+    bear: ["Bearish candle","The close is below the open. A bearish candle alone does not establish that a trend will reverse.",[[170,30,180,58,146]]],
+    hammer: ["Hammer","A small body near the high and a long lower wick. After a decline it may suggest rejection of lower prices; context and confirmation matter.",[[170,30,180,65,43]]],
+    star: ["Shooting star","A small body near the low and a long upper wick. After a rise it may indicate rejection of higher prices, but is not a reliable signal by itself.",[[170,30,180,145,167]]],
+    doji: ["Doji","The open and close are nearly equal. This can reflect indecision; subsequent price action and location determine its significance.",[[170,30,180,105,105]]],
+    engulf: ["Bullish engulfing","A bullish real body covers the preceding bearish real body. The wicks need not be engulfed. This may be useful context after a pullback.",[[125,50,155,75,130],[215,35,180,150,55]]]
+  };
+  function drawPattern() {
+    var p=patterns[$("pattern-select").value];
+    $("pattern-title").textContent=p[0]; $("pattern-description").textContent=p[1];
+    $("pattern-svg").setAttribute("aria-label",p[0]+" schematic");
+    var g=$("pattern-candles"); g.textContent="";
+    var ns="http://www.w3.org/2000/svg";
+    function shape(name, attrs) { var el=document.createElementNS(ns,name); Object.keys(attrs).forEach(function(k){el.setAttribute(k,attrs[k]);});g.appendChild(el); }
+    p[2].forEach(function(c) {
+      var x=c[0], open=c[3], close=c[4], color=open===close?"#e9a820":close<open?"#1b998b":"#d1495b";
+      shape("line",{x1:x,x2:x,y1:c[1],y2:c[2],stroke:color});
+      shape("rect",{x:x-26,y:Math.min(open,close),width:52,height:Math.max(3,Math.abs(open-close)),fill:color});
+    });
+  }
+  $("pattern-select").addEventListener("change",drawPattern);drawPattern();
   function csv(id, rows) {
     var data=rows.map(function(row){return row.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
     $(id).href="data:text/csv;charset=utf-8,"+encodeURIComponent("\uFEFF"+data);
