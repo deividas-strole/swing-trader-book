@@ -137,6 +137,22 @@
   .resource-card .field { margin-bottom:.65rem; font-family:var(--sans); }
   .resource-card output { display:block; background:var(--navy); color:#fff; padding:.8rem; border-radius:6px; font-family:var(--sans); font-weight:600; overflow-wrap:anywhere; }
   .resource-card .btn { font-size:.94rem; padding:.6rem .9rem; }
+  .position-panel { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:clamp(1.3rem,3vw,2rem); margin-bottom:1.5rem; }
+  .position-panel h3 { color:var(--navy); font-size:1.5rem; margin-bottom:.8rem; }
+  .position-panel .formula { background:#fff; overflow-wrap:anywhere; }
+  .calculator-grid .resource-card { display:flex; flex-direction:column; }
+  .calculator-grid .resource-card output { margin-top:auto; }
+  .calculator-grid .resource-card > .tool-note { margin-bottom:0; }
+  @media (min-width:920px) {
+    .calculator-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .calculator-grid .resource-card > .tool-note { min-height:8.25em; }
+    .calculator-grid .resource-card output { min-height:calc(3.3em + 1.6rem); display:flex; align-items:center; }
+    @supports (grid-template-rows:subgrid) {
+      .calculator-grid .resource-card { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-items:start; }
+      .calculator-grid .resource-card output { margin-top:0; align-self:stretch; min-height:0; }
+      .calculator-grid .resource-card > .tool-note { min-height:0; }
+    }
+  }
   #templates .resource-card { display:flex; flex-direction:column; align-items:flex-start; }
   #templates .resource-card .btn { margin-top:auto; }
   @media (min-width: 920px) {
@@ -195,7 +211,7 @@
   </div>
 </header>
 
-<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#calculator">Position sizing</a><a href="#tools">More calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a><a href="#contact">Contact</a></div></nav>
+<nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#tools">Trading calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a><a href="#contact">Contact</a></div></nav>
 <main>
 <section id="inside">
   <div class="wrap">
@@ -248,10 +264,13 @@
   </div>
 </section>
 
-<section class="tool" id="calculator">
-  <div class="wrap tool-grid">
+<section class="tool" id="tools">
+  <div class="wrap">
+    <h2>Trading calculators</h2>
+    <p class="intro">Explore position sizing, risk management and trading performance with hypothetical inputs. None of these tools predicts performance.</p>
+    <div class="position-panel tool-grid" id="calculator">
     <div>
-      <h2>Size a trade before you take it</h2>
+      <h3>Position sizing calculator</h3>
       <p class="intro" style="margin-bottom:0">This is the core rule from Chapter 11. Set a planned risk budget and a stop based on the trade idea. Size the position using both the stop distance and the cash available, without assuming leverage.</p>
       <p class="formula">Shares = floor(min(risk budget ÷ (entry − stop), available cash ÷ entry))</p>
     </div>
@@ -264,33 +283,33 @@
       <div class="result" aria-live="polite" id="out"></div>
       <p class="note">For whole-share long trades without leverage. Enter available settled cash after reserving funds for other orders and costs. Stops do not guarantee an execution price; gaps, fees and slippage can cause larger losses.</p>
     </form>
-  </div>
-</section>
-
-<section id="tools">
-  <div class="wrap">
-    <h2>Trading calculators</h2>
-    <p class="intro">Explore the mathematics of planned trades and trading results with hypothetical inputs. None of these tools predicts performance.</p>
-    <div class="resource-grid">
+    </div>
+    <div class="resource-grid calculator-grid">
       <article class="resource-card">
         <h3>Reward-to-risk</h3><p>Compare a planned target with the distance to a stop for a long trade.</p>
+        <div class="calculator-fields">
         <div class="field"><label for="rr-entry">Entry ($)</label><input id="rr-entry" type="number" step="any" min="0" value="50"></div>
         <div class="field"><label for="rr-stop">Stop ($)</label><input id="rr-stop" type="number" step="any" min="0" value="47.5"></div>
         <div class="field"><label for="rr-target">Target ($)</label><input id="rr-target" type="number" step="any" min="0" value="55"></div>
+        </div>
         <output id="rr-out" aria-live="polite"></output>
         <p class="tool-note">Planned values only; ignores costs and gaps.</p>
       </article>
       <article class="resource-card">
         <h3>Trading expectancy</h3><p>Estimate the average result per trade in R using past wins and losses.</p>
+        <div class="calculator-fields">
         <div class="field"><label for="ex-win">Win rate (%)</label><input id="ex-win" type="number" step="any" min="0" max="100" value="45"></div>
         <div class="field"><label for="ex-gain">Average win (R)</label><input id="ex-gain" type="number" step="any" min="0" value="2"></div>
         <div class="field"><label for="ex-loss">Average loss magnitude (R)</label><input id="ex-loss" type="number" step="any" min="0" value="1"></div>
+        </div>
         <output id="ex-out" aria-live="polite"></output>
         <p class="tool-note">R means initial planned risk. Assumes only wins and losses; use after-cost results. Past results do not establish future expectancy.</p>
       </article>
       <article class="resource-card">
         <h3>Drawdown recovery</h3><p>See the percentage gain needed to recover from a loss of account equity.</p>
+        <div class="calculator-fields">
         <div class="field"><label for="dd-loss">Drawdown (%)</label><input id="dd-loss" type="number" step="any" min="0" max="100" value="20"></div>
+        </div>
         <output id="dd-out" aria-live="polite"></output>
         <p class="tool-note">A mathematical illustration, not a recovery forecast. A total loss cannot be recovered by returns alone.</p>
       </article>
