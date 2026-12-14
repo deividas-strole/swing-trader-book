@@ -190,6 +190,18 @@
   .contact-panel p { max-width:44rem; margin:.8rem 0 1.2rem; }
   .contact-panel .email-link { color:#fff; overflow-wrap:anywhere; }
   .contact-panel .contact-note { color:#c8d3e3; font-family:var(--sans); font-size:.95rem; margin:1.2rem 0 0; }
+  /* Alternating full-width section backgrounds; keep interactive cards light. */
+  .section-light { background:var(--paper); color:var(--ink); }
+  .section-dark { background:var(--navy); color:#e4ebf5; border:0; }
+  .section-dark h2 { color:#fff; }
+  .section-dark > .wrap > .intro,
+  .section-dark > .wrap > .tool-note { color:#c8d3e3; }
+  .section-dark .resource-card,
+  .section-dark .position-panel { background:#fff; color:var(--ink); border-color:#d7dde8; }
+  .section-dark .position-panel .formula { background:var(--paper); }
+  .section-dark .author-grid a { color:#a8e5dd; text-decoration:underline; text-underline-offset:3px; }
+  .section-dark .author-grid img { box-shadow:0 8px 24px rgba(0,0,0,.22); }
+  /* Keep the final contact section light, with a contrasting navy call-to-action. */
 </style>
 </head>
 <body>
@@ -213,7 +225,7 @@
 
 <nav class="site-nav" aria-label="Page sections"><div class="wrap"><a href="#inside">Inside the book</a><a href="#tools">Trading calculators</a><a href="#patterns">Candlestick reference</a><a href="#templates">Templates</a><a href="#resources">Sources &amp; updates</a><a href="#author">Author</a><a href="#contact">Contact</a></div></nav>
 <main>
-<section id="inside">
+<section id="inside" class="section-light">
   <div class="wrap">
     <h2>What’s inside</h2>
     <p class="intro">Nineteen chapters in four parts. They start with how to read a chart and end with a written trading plan and a 90-day roadmap.</p>
@@ -264,7 +276,7 @@
   </div>
 </section>
 
-<section class="tool" id="tools">
+<section class="tool section-dark" id="tools">
   <div class="wrap">
     <h2>Trading calculators</h2>
     <p class="intro">Explore position sizing, risk management and trading performance with hypothetical inputs. None of these tools predicts performance.</p>
@@ -317,7 +329,7 @@
   </div>
 </section>
 
-<section id="patterns">
+<section id="patterns" class="section-light">
   <div class="wrap">
     <h2>Candlestick reference</h2>
     <p class="intro">Explore six common candle formations from Chapter 4. These schematic candles illustrate open, high, low and close relationships; they are not historical market data or stand-alone trade signals.</p>
@@ -338,7 +350,7 @@
   </div>
 </section>
 
-<section id="templates" class="section-alt">
+<section id="templates" class="section-dark">
   <div class="wrap">
     <h2>Free trading templates</h2>
     <p class="intro">Companion worksheets based on the book’s appendices. Open the CSV files in Excel, Google Sheets or another spreadsheet application.</p>
@@ -351,7 +363,7 @@
   </div>
 </section>
 
-<section id="resources">
+<section id="resources" class="section-light">
   <div class="wrap">
     <h2>Research, sources &amp; publication updates</h2>
     <p class="intro">Use primary sources for changing regulations, tax rules and market data. This website is educational, not a source of trading signals.</p>
@@ -363,7 +375,7 @@
   </div>
 </section>
 
-<section id="author">
+<section id="author" class="section-dark">
   <div class="wrap author-grid">
     <img src="author.jpg" width="640" height="629" alt="Portrait of Deividas Strole" loading="lazy">
     <div>
@@ -375,7 +387,7 @@
     </div>
   </div>
 </section>
-<section id="contact">
+<section id="contact" class="section-light">
   <div class="wrap">
     <div class="contact-panel">
       <h2>Get in touch</h2>
