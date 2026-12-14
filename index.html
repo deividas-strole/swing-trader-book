@@ -127,8 +127,9 @@
   .note { grid-column: 1 / -1; font-size: 0.88rem; color: var(--muted); margin: 0; }
 
   .site-nav { background: var(--navy-2); }
-  .site-nav .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; padding-block:.8rem; }
-  .site-nav a { color:#fff; font-family:var(--sans); font-size:.92rem; text-decoration:none; }
+  .site-nav .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1rem; padding-block:.6rem; }
+  .site-nav a { color:#fff; font-family:var(--sans); font-size:.92rem; text-decoration:none; padding:.45rem 0; }
+  @media (max-width: 920px) { .site-nav .wrap { justify-content:center; column-gap:1.4rem; } }
   .site-nav a:hover { text-decoration:underline; }
   .resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 270px),1fr)); gap:1.2rem; }
   .resource-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1.3rem; min-width:0; }
@@ -160,6 +161,12 @@
     #templates .resource-card > h3 + p { min-height:4.95em; }
   }
   .pattern-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+  /* All pattern text variants share one grid cell. Invisible copies reserve
+     the tallest natural height at the current viewport width and font size. */
+  .pattern-copy { display:grid; grid-template-columns:minmax(0,1fr); }
+  .pattern-copy > div { grid-area:1 / 1; display:flow-root; min-width:0; }
+  .pattern-copy h3 { margin-top:1rem; }
+  .pattern-copy .pattern-measure { visibility:hidden; pointer-events:none; user-select:none; }
   .pattern-grid select { width:100%; font:inherit; padding:.65rem; border:1px solid #b9c3d4; border-radius:6px; color:var(--ink); background:#fff; }
   .pattern-grid svg { width:100%; max-height:235px; display:block; background:var(--navy); border-radius:8px; }
   .pattern-grid select:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
@@ -213,7 +220,7 @@
       <p class="sub">A practical guide for busy people</p>
       <p class="lede">Find, manage, and review multi-day trades in stocks and ETFs around a day job. This 87-page guide explains the phased transition from the former $25,000 day-trading minimum and puts risk first.</p>
       <p class="launch-offer">Limited-time launch offer: download the book free before it becomes a paid publication.</p>
-      <a class="btn" href="The_Part-Time_Swing_Trader_2027_Edition.pdf" download>Get the Book Free Today</a>
+      <a class="btn" href="The_Part-Time_Swing_Trader_2027_Edition.pdf" download>Get Your Complimentary Copy</a>
       <a class="btn ghost" href="#inside">See what’s inside</a>
       <p class="fine">PDF download · No registration · No subscription</p>
     </div>
@@ -337,8 +344,12 @@
       <div>
         <label for="pattern-select"><strong>Choose a candle or pattern</strong></label>
         <select id="pattern-select"><option value="bull">Bullish candle</option><option value="bear">Bearish candle</option><option value="hammer">Hammer</option><option value="star">Shooting star</option><option value="doji">Doji</option><option value="engulf">Bullish engulfing</option></select>
-        <h3 id="pattern-title" style="margin-top:1rem">Bullish candle</h3>
-        <p id="pattern-description" aria-live="polite">The close is above the open. Interpret the candle in its broader trend and price structure.</p>
+        <div class="pattern-copy" id="pattern-copy">
+          <div>
+            <h3 id="pattern-title">Bullish candle</h3>
+            <p id="pattern-description" aria-live="polite">The close is above the open. Interpret the candle in its broader trend and price structure.</p>
+          </div>
+        </div>
         <p class="tool-note">Teal indicates a close above the open; red indicates a close below the open. Gold denotes a near-equal open and close.</p>
       </div>
       <svg id="pattern-svg" viewBox="0 0 340 220" role="img" aria-label="Schematic candlestick pattern">
@@ -473,6 +484,15 @@
       shape("rect",{x:x-26,y:Math.min(open,close),width:52,height:Math.max(3,Math.abs(open-close)),fill:color});
     });
   }
+  Object.keys(patterns).forEach(function(key) {
+    var p=patterns[key], measure=document.createElement("div");
+    measure.className="pattern-measure";
+    measure.setAttribute("aria-hidden","true");
+    var title=document.createElement("h3"), description=document.createElement("p");
+    title.textContent=p[0]; description.textContent=p[1];
+    measure.appendChild(title); measure.appendChild(description);
+    $("pattern-copy").appendChild(measure);
+  });
   $("pattern-select").addEventListener("change",drawPattern);drawPattern();
 
 })();
