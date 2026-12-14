@@ -209,6 +209,14 @@
   .section-dark .author-grid a { color:#a8e5dd; text-decoration:underline; text-underline-offset:3px; }
   .section-dark .author-grid img { box-shadow:0 8px 24px rgba(0,0,0,.22); }
   /* Keep the final contact section light, with a contrasting navy call-to-action. */
+  /* Optional analytics preferences */
+  .analytics-prompt { position:fixed; z-index:100; bottom:1rem; left:50%; transform:translateX(-50%); width:min(660px,calc(100% - 2rem)); padding:1rem 1.2rem; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 30px rgba(0,0,0,.25); font-family:var(--sans); font-size:.9rem; line-height:1.5; }
+  .analytics-prompt[hidden] { display:none; }
+  .analytics-prompt p { margin:.35rem 0 .75rem; }
+  .analytics-actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .analytics-actions button { font:inherit; font-weight:600; cursor:pointer; border:1px solid var(--navy); border-radius:5px; padding:.55rem .9rem; background:#fff; color:var(--navy); }
+  .analytics-actions #analytics-allow { background:var(--navy); color:#fff; }
+  .analytics-settings { background:transparent; color:#fff; font:inherit; text-decoration:underline; border:0; padding:0; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -220,7 +228,7 @@
       <p class="sub">A practical guide for busy people</p>
       <p class="lede">Find, manage, and review multi-day trades in stocks and ETFs around a day job. This 87-page guide explains the phased transition from the former $25,000 day-trading minimum and puts risk first.</p>
       <p class="launch-offer">Limited-time launch offer: download the book free before it becomes a paid publication.</p>
-      <a class="btn" href="The_Part-Time_Swing_Trader_2027_Edition.pdf" download>Get Your Complimentary Copy</a>
+      <a class="btn" href="The_Part-Time_Swing_Trader_2027_Edition.pdf" id="book-download" download>Get Your Complimentary Copy</a>
       <a class="btn ghost" href="#inside">See what’s inside</a>
       <p class="fine">PDF download · No registration · No subscription</p>
     </div>
@@ -414,9 +422,19 @@
 <footer>
   <div class="wrap">
     <p><strong>Important.</strong> This guide is for education only. It is not investment, tax, or legal advice, and it is not a recommendation to buy or sell any security. Trading involves substantial risk of loss, including the loss of your entire investment, and most active traders lose money. Book examples are hypothetical and its illustrative charts use simulated data; linked historical market data is provided separately for study. Rules and tax laws change, so confirm current details with your broker and a qualified professional.</p>
+    <p id="privacy"><strong>Privacy and analytics.</strong> With your permission, this site uses Google Analytics to understand visits, traffic sources and interactions such as book and template download clicks. Google may use analytics cookies and process device, approximate location and usage information. Calculator input values are not intentionally sent to Analytics. Advertising personalization is disabled in the site tag. You can decline analytics without affecting any downloads or tools, or change your choice at any time. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>. For privacy questions, contact <a href="mailto:strole@mail.com">strole@mail.com</a>. <button type="button" class="analytics-settings" id="analytics-settings">Analytics preferences</button></p>
     <p>© 2026 Deividas Strole. <a href="https://deividasstrole.com/">deividasstrole.com</a></p>
   </div>
 </footer>
+
+<aside class="analytics-prompt" id="analytics-prompt" aria-label="Analytics preferences" hidden>
+  <strong>Optional website analytics</strong>
+  <p>Allow Google Analytics cookies to help understand visits and book download clicks? All downloads and tools work without analytics. See our <a href="#privacy">privacy information</a>.</p>
+  <div class="analytics-actions">
+    <button type="button" id="analytics-decline">Decline analytics</button>
+    <button type="button" id="analytics-allow">Allow analytics</button>
+  </div>
+</aside>
 
 <script>
 (function () {
@@ -495,6 +513,93 @@
   });
   $("pattern-select").addEventListener("change",drawPattern);drawPattern();
 
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var measurementId = "G-E6T9M3KZ2C";
+  var preferenceKey = "swingtrader_analytics_consent_v1";
+  var prompt = document.getElementById("analytics-prompt");
+  var choice = null, started = false;
+  try { choice = localStorage.getItem(preferenceKey); } catch (e) {}
+  window["ga-disable-" + measurementId] = true;
+
+  function save(value) {
+    choice = value;
+    try { localStorage.setItem(preferenceKey, value); } catch (e) {}
+  }
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+    window["ga-disable-" + measurementId] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: location.hostname
+    });
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.appendChild(tag);
+  }
+  function clearAnalyticsCookies() {
+    document.cookie.split(";").forEach(function (part) {
+      var name = part.split("=")[0].trim();
+      if (!/^_ga(?:_|$)/.test(name)) return;
+      document.cookie = name + "=; Max-Age=0; Path=/";
+      document.cookie = name + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
+    });
+  }
+  function event(name, details) {
+    if (choice === "allow" && started && typeof window.gtag === "function") {
+      window.gtag("event", name, details || {});
+    }
+  }
+  document.getElementById("analytics-allow").addEventListener("click", function () {
+    save("allow"); prompt.hidden = true; startAnalytics();
+  });
+  document.getElementById("analytics-decline").addEventListener("click", function () {
+    save("decline"); prompt.hidden = true;
+    window["ga-disable-" + measurementId] = true;
+    clearAnalyticsCookies();
+    if (started) { location.reload(); }
+  });
+  document.getElementById("analytics-settings").addEventListener("click", function () {
+    prompt.hidden = false;
+    document.getElementById("analytics-decline").focus();
+  });
+  document.getElementById("book-download").addEventListener("click", function () {
+    event("book_download", {book_edition: "2027", file_type: "pdf"});
+  });
+  [["journal-download","journal"],["plan-download","plan"],["check-download","checklist"]].forEach(function (item) {
+    document.getElementById(item[0]).addEventListener("click", function () {
+      event("template_download", {template_name: item[1]});
+    });
+  });
+  var used = {};
+  [["position_sizing",["acct","cash","risk","entry","stop"]],
+   ["reward_to_risk",["rr-entry","rr-stop","rr-target"]],
+   ["trading_expectancy",["ex-win","ex-gain","ex-loss"]],
+   ["drawdown_recovery",["dd-loss"]]].forEach(function (item) {
+    item[1].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", function () {
+        if (choice === "allow" && !used[item[0]]) {
+          used[item[0]] = true;
+          event("calculator_used", {calculator_name: item[0]});
+        }
+      });
+    });
+  });
+  if (choice === "allow") startAnalytics();
+  else if (choice !== "decline") prompt.hidden = false;
 })();
 </script>
 </body>
